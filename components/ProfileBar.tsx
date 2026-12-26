@@ -2,13 +2,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { contact, resumes } from "@/data/contact";
-import "./nav.css";
-
-const profiles = [["/developer/", "Developer"], ["/designer/", "Designer"], ["/product-manager/", "Product Manager"], ["/about/", "About Me"]];
 
 export default function ProfileBar() {
   const path = usePathname().replace(/\/?$/, "/");
-  const index = profiles.findIndex(([href]) => href === path);
 
   useEffect(() => {
     const resume = resumes[path];
@@ -16,7 +12,7 @@ export default function ProfileBar() {
     if (!resume) document.querySelectorAll<HTMLElement>("main a, main button").forEach((el) => { if (isResume(el)) el.style.display = "none"; });
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element).closest("a, button");
-      if (!el || el.closest(".hc-profiles")) return;
+      if (!el) return;
       if (resume && isResume(el)) {
         e.preventDefault();
         e.stopPropagation();
@@ -40,15 +36,5 @@ export default function ProfileBar() {
     return () => document.removeEventListener("click", onClick, true);
   }, [path]);
 
-  if (index < 0) return null;
-  const [nextHref, nextLabel] = profiles[(index + 1) % profiles.length];
-  return (
-    <aside className="hc-profiles">
-      <p><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={contact.linkedin}>LinkedIn</a><a href={contact.github}>GitHub</a></p>
-      <nav aria-label="Profiles">
-        {profiles.map(([href, label], i) => <a key={href} href={href} aria-current={i === index ? "page" : undefined}>{i + 1}. {label}</a>)}
-      </nav>
-      <a className="next" href={nextHref}>Next profile: {nextLabel} →</a>
-    </aside>
-  );
+  return null;
 }

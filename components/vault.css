@@ -1,0 +1,23 @@
+.hc-vault{display:grid;justify-items:center;width:100%;color:#fff;font-family:sans-serif}
+.hc-vault .stage{position:relative}
+.hc-vault svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hc-vault svg.front{z-index:60}
+.hc-vault polygon{stroke:#e5091466;stroke-width:1.5}
+.hc-vault .lid{fill:#121214}.hc-vault .floor{fill:#050506}.hc-vault .wall{fill:#151517}.hc-vault .end{fill:#0c0c0e}
+.hc-vault text{fill:#ffffff99;font-size:13px;letter-spacing:.2em}
+.hc-vault .file{position:absolute;width:130px;height:150px;transform-origin:left bottom;transform:skewY(-22.4deg);border-radius:8px;border:1px solid #e50914aa;border-left-width:4px;background:linear-gradient(150deg,#3a070a,#110305 70%);color:#fff;text-align:left;cursor:pointer;transition:translate .35s cubic-bezier(.22,1,.36,1),background .25s,box-shadow .25s}
+.hc-vault .file span{position:absolute;left:6px;top:8px;height:132px;writing-mode:vertical-rl;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-vault .file:hover,.hc-vault .file:focus-visible{translate:0 -38px;background:linear-gradient(150deg,#e50914,#4a0509);box-shadow:0 0 34px #e5091488}
+.hc-vault .file.out{opacity:0}
+.hc-vault .hint{font-size:13px;color:#aaa;margin:12px}
+.hc-vault .list{display:none;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px;list-style:none}
+.hc-vault .list button{padding:10px 14px;border:1px solid #e5091466;border-radius:99px;font-size:12px;color:#fff}
+@media(max-width:767px){.hc-vault .list{display:flex}}
+.hc-vault dialog{margin:auto;padding:0;border:0;background:none;overflow:visible;color:#fff;perspective:1200px}
+.hc-vault dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
+.hc-vault .pulled{position:relative;display:grid;justify-items:center;gap:10px;width:min(560px,90vw);max-height:85dvh;overflow:auto;padding:40px 24px 24px;text-align:center;border:1px solid #e50914;border-radius:18px;background:linear-gradient(160deg,#2a0608,#0b0b0d 60%);box-shadow:0 30px 90px #e5091455}
+.hc-vault .pulled img{max-width:100%;max-height:50dvh;object-fit:contain}
+.hc-vault .pulled h3{font-size:22px;font-weight:700}
+.hc-vault .seal{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;border:3px double #e50914;font-size:30px;font-weight:800;color:#e50914}
+.hc-vault .close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff44}
+.hc-vault .pulled a{padding:10px 20px;border-radius:99px;background:#e50914;font-weight:700}

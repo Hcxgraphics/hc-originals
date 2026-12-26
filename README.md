@@ -11,6 +11,9 @@ Inspired by streaming-platform profile switching, the site opens with a brand id
 - **Brand Intro & Profile Hub:** Animated opening ident (`/`) transitioning into a four-profile selector (`/profiles/`).
 - **Dedicated Role Experiences:** Tailored homepages, navigation, resumes, and visual systems for AI/ML Engineering (`/developer/`), UI/UX & Brand Design (`/designer/`), and Product Management (`/product-manager/`).
 - **Interactive Projects Showcase (`/projects/`):** Split-view detail screen and browseable carousel with multi-slide galleries, live GIF demos, tech stacks, highlights, and GitHub links.
+- **Certificates Vault (`/developer/`):** Interactive certificate gallery (`components/Certificates.tsx`) that auto-attaches files placed in `public/certificates/`.
+- **Kawaii Companion:** Interactive floating companion widget (`components/companion/`) with 12 expressive WebP states reacting across your journey.
+- **Image Slots Sync:** `scripts/sync-images.mjs` runs automatically before `dev` and `build` (`predev` / `prebuild`) to connect local replacements placed in `public/slots/`.
 - **Case Studies:** Dedicated interactive pages with lightboxes, screen galleries, and embedded prototypes for **Cop Cultural**, **ASR Aviation**, **Fundora**, **Campus Adda**, and **Dunkel Braun**.
 - **Smooth Motion & Scroll:** Powered by `lenis` and `motion`, with custom micro-interactions, reveals, and responsive mobile navigation.
 - **SEO Ready:** Dynamic `robots.txt`, `sitemap.xml`, canonical metadata, Open Graph cards, and Twitter Card metadata.
@@ -58,10 +61,15 @@ hc-originals/
 ├── lib/                     # Helpers (SEO metadata, image optimization, reveals)
 ├── public/
 │   ├── projects/            # Project covers, dashboards, GIF demos, and case-study screens
+│   ├── certificates/        # Certificates Vault files auto-linked to data/certifications.ts
+│   ├── companion/           # 12 expressive WebP sprites for the Kawaii Companion widget
+│   ├── slots/               # Local drop-in image slots synced via scripts/sync-images.mjs
 │   ├── resumes/             # Downloadable Developer, Designer & Product Manager PDF resumes
 │   ├── avatars/             # Profile selector avatars
 │   ├── assets/              # Brand marks and shared graphics
 │   └── media/               # Additional skills and bonus artwork
+├── scripts/
+│   └── sync-images.mjs      # Pre-dev/pre-build script wiring public/slots/ files
 ├── tw/                      # Per-page Tailwind stylesheets & configs
 ├── next.config.ts
 ├── tailwind.config.js

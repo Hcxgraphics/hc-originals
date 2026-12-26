@@ -11,6 +11,8 @@ import TheEnd from "@/components/TheEnd";
 import Html from "@/components/Html";
 import { heroes } from "@/data/heroes";
 import { endings } from "@/data/endings";
+import Certificates from "@/components/Certificates";
+import { listCertificates } from "@/lib/certificates";
 import page from "../content.json";
 const data = { code: `window.__achievements = ${JSON.stringify(achievements)};` };
 
@@ -19,6 +21,7 @@ export default function Page() {
   return (
     <>
       <SiteNav {...navigation["developer"]} />
+      <Certificates items={listCertificates()} />
       <StitchPage scripts={[data, ...page.scripts]}>
         <Html html={optimiseImages(fill(before, page.templates, { projects, experience }))} />
         <main className={mainClass}>

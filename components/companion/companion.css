@@ -1,0 +1,12 @@
+.kc{position:fixed;left:0;top:0;z-index:90;width:84px;height:108px;will-change:transform}
+.kc button{display:block;width:100%;height:100%;cursor:pointer;background:none;border:0;padding:0;animation:kc-in .8s cubic-bezier(.34,1.56,.64,1) both}
+.kc-body{position:relative;display:block;width:100%;height:100%;transform-origin:50% 100%;animation:kc-breathe 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px #0009)}
+.kc button:hover .kc-body{filter:drop-shadow(0 0 12px #f7a8c8aa)}
+.kc-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.kc-bubble{position:absolute;bottom:calc(100% + 6px);width:max-content;max-width:190px;padding:8px 12px;border-radius:16px;background:#fff6f9;color:#2a1a20;font:600 12px/1.35 sans-serif;pointer-events:none;box-shadow:0 6px 20px #0007}
+.kc-bubble.left{right:10px;border-bottom-right-radius:4px}
+.kc-bubble.right{left:10px;border-bottom-left-radius:4px}
+@keyframes kc-breathe{50%{transform:scale(1.025,.975)}}
+@keyframes kc-in{from{opacity:0;translate:0 40px;scale:.4}}
+@media(max-width:767px){.kc{width:56px;height:74px}.kc-bubble{max-width:140px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.kc button,.kc-body{animation:none}}

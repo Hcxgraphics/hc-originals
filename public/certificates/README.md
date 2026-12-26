@@ -1,0 +1,18 @@
+Save each certificate here as .jpg, .png, .webp or .pdf with exactly this name, then restart the site.
+
+- 01-neural-networks-deep-learning  (Neural Networks & Deep Learning, DeepLearning.AI)
+- 02-mlops-analytics  (MLOps Analytics, Analytics Vidhya)
+- 03-deep-learning  (Deep Learning, IIT Ropar NPTEL)
+- 04-introduction-to-modern-ai  (Introduction to Modern AI, Cisco)
+- 05-introduction-to-data-science  (Introduction to Data Science, Cisco)
+- 06-introduction-to-machine-learning  (Introduction to Machine Learning, NPTEL)
+- 07-apply-ai-analyze-customer-reviews  (Apply AI Analyze Customer Reviews, Cisco)
+- 08-red-hat-system-administration-rh124-rh134  (Red Hat System Administration RH124 RH134, Red Hat)
+- 09-ccna  (CCNA, Cisco)
+- 10-sql-basic  (SQL Basic, HackerRank)
+- 11-database-programming-with-sql  (Database Programming with SQL, Oracle Academy)
+- 12-database-programming-with-pl-sql  (Database Programming with PL SQL, Oracle Academy)
+- 13-database-design  (Database Design, Oracle Academy)
+- 14-agile-with-atlassian-jira  (Agile with Atlassian Jira, Coursera)
+- 15-agile-software-development  (Agile Software Development, Coursera)
+- 16-python-essentials-1-and-2  (Python Essentials 1 and 2, Cisco)

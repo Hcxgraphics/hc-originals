@@ -16,6 +16,7 @@ export default function Fit() {
 
     const fit = () => {
       if (header) document.body.style.paddingTop = `${header.offsetHeight}px`;
+      if (path.startsWith("/asr-aviation")) return;
       const room = window.innerHeight - (header?.offsetHeight ?? 64) - 48;
       document.querySelectorAll<HTMLIFrameElement>('iframe[src*="figma.com"]').forEach((frame) => {
         let device: HTMLElement = frame;

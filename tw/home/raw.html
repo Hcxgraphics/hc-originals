@@ -1,0 +1,152 @@
+
+<main aria-label="HC Originals brand intro animation" class="ident-stage relative min-h-[1024px] w-full bg-surface flex flex-col items-center justify-center overflow-hidden px-stage-margin" data-stitch-vh="min-h-[1024px]===min-h-screen" id="ident-stage">
+<!-- Atmospheric Deep Crimson Radial Bloom -->
+<div aria-hidden="true" class="anim-bloom pointer-events-none absolute inset-0 flex items-center justify-center">
+<svg class="w-full max-w-5xl h-auto opacity-90" fill="none" viewbox="0 0 1200 720">
+<defs>
+<radialgradient cx="50%" cy="48%" id="crimsonAmbient" r="46%">
+<stop offset="0%" stop-color="#E50914" stop-opacity="0.34"></stop>
+<stop offset="32%" stop-color="#930007" stop-opacity="0.18"></stop>
+<stop offset="65%" stop-color="#410001" stop-opacity="0.06"></stop>
+<stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<rect fill="url(#crimsonAmbient)" height="720" width="1200"></rect>
+</svg>
+</div>
+<!-- Subtle Volumetric Light Rays & Directional Shadows -->
+<div aria-hidden="true" class="anim-rays pointer-events-none absolute inset-0 flex items-center justify-center mix-blend-screen">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 1440 900">
+<defs>
+<lineargradient id="rayLeft" x1="20%" x2="65%" y1="0%" y2="90%">
+<stop offset="0%" stop-color="#000000" stop-opacity="0"></stop>
+<stop offset="18%" stop-color="#FF5447" stop-opacity="0.16"></stop>
+<stop offset="52%" stop-color="#E50914" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="rayRight" x1="82%" x2="35%" y1="0%" y2="90%">
+<stop offset="0%" stop-color="#000000" stop-opacity="0"></stop>
+<stop offset="20%" stop-color="#E50914" stop-opacity="0.14"></stop>
+<stop offset="55%" stop-color="#930007" stop-opacity="0.06"></stop>
+<stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="rayFloor" x1="50%" x2="50%" y1="55%" y2="100%">
+<stop offset="0%" stop-color="#E50914" stop-opacity="0.16"></stop>
+<stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>
+</lineargradient>
+<filter height="140%" id="rayBlur" width="140%" x="-20%" y="-20%">
+<fegaussianblur stddeviation="28"></fegaussianblur>
+</filter>
+</defs>
+<g filter="url(#rayBlur)">
+<polygon fill="url(#rayLeft)" points="280,0 600,0 940,900 450,900"></polygon>
+<polygon fill="url(#rayRight)" points="940,0 1200,0 890,900 540,900"></polygon>
+<ellipse cx="720" cy="590" fill="url(#rayFloor)" rx="340" ry="95"></ellipse>
+</g>
+</svg>
+</div>
+<!-- Central Brand Lockup: 3D HC Monogram + ORIGINALS Wordmark -->
+<section class="relative z-10 flex flex-col items-center justify-center gap-gutter-xl">
+<!-- Dimensional 3D Sculptural HC Monogram -->
+<div class="anim-monogram relative flex items-center justify-center">
+<svg aria-label="HC Monogram" class="w-[520px] md:w-[620px] lg:w-[680px] h-auto overflow-visible" fill="none" role="img" viewbox="0 0 640 340">
+<defs>
+<!-- Primary Front Face Crimson Gradient (Directional Top-Left to Bottom-Right) -->
+<lineargradient id="hcFaceGrad" x1="12%" x2="88%" y1="8%" y2="92%">
+<stop offset="0%" stop-color="#FF2E38"></stop>
+<stop offset="28%" stop-color="#E50914"></stop>
+<stop offset="72%" stop-color="#C20710"></stop>
+<stop offset="100%" stop-color="#8A0309"></stop>
+</lineargradient>
+<!-- Secondary Sculptural Highlight on Letter Edges -->
+<lineargradient id="hcRimGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#FF7B73" stop-opacity="0.85"></stop>
+<stop offset="45%" stop-color="#E50914" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#410001" stop-opacity="0.1"></stop>
+</lineargradient>
+<!-- Deep 3D Side Extrusion Bevel Gradient -->
+<lineargradient id="hcSideDark" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#7D0005"></stop>
+<stop offset="100%" stop-color="#220001"></stop>
+</lineargradient>
+<!-- Light Sweep Beam Gradient -->
+<lineargradient id="sweepBeam" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+<stop offset="35%" stop-color="#FF5447" stop-opacity="0.22"></stop>
+<stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.62"></stop>
+<stop offset="65%" stop-color="#FF5447" stop-opacity="0.24"></stop>
+<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+</lineargradient>
+<!-- Soft Atmospheric Backlight -->
+<filter height="160%" id="backGlow" width="160%" x="-30%" y="-30%">
+<fegaussianblur stddeviation="18"></fegaussianblur>
+</filter>
+<!-- Exact Silhouette of H + C (Tall Condensed Netflix-Style Proportions & Curved Cinema Baseline) -->
+<g id="hc-geometry">
+<!-- Tall Condensed H with Iconic Curved Bottom Baseline -->
+<path d="M155 48 H196 V147 H255 V48 H296 V282 Q275 283.5 255 285 V186 H196 V290 Q175 293 155 296 Z"></path>
+<!-- Tall Condensed C with Crisp Horizontal Terminals & Curved Bottom Baseline -->
+<path d="M414 44 C454 44 480 68 485 118 H442 C439 94 428 82 412 82 C386 82 374 114 374 170 C374 226 386 254 412 254 C429 254 440 242 444 222 H485 C479 270 453 294 414 294 C358 294 332 246 332 170 C332 94 358 44 414 44 Z"></path>
+</g>
+<clippath id="hc-face-clip">
+<use href="#hc-geometry"></use>
+</clippath>
+</defs>
+<!-- Atmospheric Silhouette Backlight -->
+<use fill="#E50914" filter="url(#backGlow)" href="#hc-geometry" opacity="0.28" style="transform-origin: center;" transform="translate(0, 6) scale(1.015)"></use>
+<!-- Stepped 3D Extrusion Depth Layers (Receding into Center-Back Darkness) -->
+<g aria-hidden="true">
+<use fill="#160000" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(18, 22) scale(0.955)"></use>
+<use fill="#230001" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(16, 19.5) scale(0.96)"></use>
+<use fill="#300001" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(14, 17) scale(0.965)"></use>
+<use fill="#3E0002" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(12, 14.5) scale(0.97)"></use>
+<use fill="#4D0002" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(10, 12) scale(0.975)"></use>
+<use fill="#5E0003" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(8, 9.5) scale(0.98)"></use>
+<use fill="#700004" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(6, 7) scale(0.985)"></use>
+<use fill="#840206" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(4, 4.5) scale(0.99)"></use>
+<use fill="#9A040A" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(2, 2.2) scale(0.995)"></use>
+</g>
+<!-- Primary Sculptural Crimson Front Face -->
+<use fill="url(#hcFaceGrad)" href="#hc-geometry"></use>
+<!-- Subtle Inner Bevel & Specular Rim Lighting -->
+<use class="anim-rim" fill="none" href="#hc-geometry" stroke="url(#hcRimGrad)" stroke-width="2.2"></use>
+<!-- Cinematic Red & Specular Light Sweep Clipped to HC Letters -->
+<g clip-path="url(#hc-face-clip)">
+<rect class="anim-sweep" fill="url(#sweepBeam)" height="420" style="mix-blend-mode: screen;" width="190" x="0" y="-40"></rect>
+</g>
+</svg>
+</div>
+<!-- Widely Spaced Uppercase ORIGINALS Wordmark -->
+<div class="anim-wordmark flex items-center justify-center">
+<!-- COMPONENT: typography-wordmark -->
+<p class="font-wordmark text-wordmark-sm uppercase text-on-surface pl-[0.62em] select-none" data-component-id="typography-wordmark" data-component-type="typography" data-component-variant="wordmark" data-design-text-token="wordmark-sm">ORIGINALS</p>
+</div>
+</section>
+<!-- Subtle Edge Vignette for Pure Cinematic Depth -->
+<div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 50% 48%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.88) 100%);"></div>
+</main>
+
+
+    (function () {
+      var stage = document.getElementById('ident-stage');
+      if (!stage) return;
+
+      function replayIdent() {
+        var animated = stage.querySelectorAll('.anim-bloom, .anim-rays, .anim-monogram, .anim-sweep, .anim-rim, .anim-wordmark');
+        animated.forEach(function (el) {
+          var classes = el.className;
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+      }
+
+      stage.addEventListener('click', replayIdent);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'r' || e.key === 'R' || e.key === ' ') {
+          e.preventDefault();
+          replayIdent();
+        }
+      });
+    })();
+  

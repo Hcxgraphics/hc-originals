@@ -1,0 +1,164 @@
+@config "./tailwind.config.js";
+
+    [hidden] { display: none !important; }
+
+    /* Pure cinema black void & atmospheric stage */
+    .ident-stage {
+      background-color: #000000;
+      cursor: pointer;
+    }
+
+    /* Phase 1: Subtle crimson light emerging from total darkness */
+    @keyframes bloomEmerge {
+      0% {
+        opacity: 0;
+        transform: scale(0.78);
+      }
+      22% {
+        opacity: 0.45;
+        transform: scale(0.92);
+      }
+      65% {
+        opacity: 0.95;
+        transform: scale(1.04);
+      }
+      100% {
+        opacity: 0.72;
+        transform: scale(1);
+      }
+    }
+
+    /* Volumetric light rays sweeping behind and across the 3D letters */
+    @keyframes volumetricRays {
+      0% {
+        opacity: 0;
+        transform: scale(0.88) rotate(-4deg);
+      }
+      30% {
+        opacity: 0.55;
+      }
+      70% {
+        opacity: 0.85;
+        transform: scale(1.02) rotate(0deg);
+      }
+      100% {
+        opacity: 0.48;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    /* Phase 2: Dimensional 3D HC monogram emerging from shadow into sharp focus */
+    @keyframes monogramReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.94);
+        filter: brightness(0.45) contrast(1.25) drop-shadow(0 0 0px rgba(229, 9, 20, 0));
+      }
+      45% {
+        opacity: 1;
+        transform: scale(1.01);
+        filter: brightness(1.06) contrast(1.06) drop-shadow(0 0 42px rgba(229, 9, 20, 0.45));
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1.05) contrast(1.04) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 34px rgba(229, 9, 20, 0.36));
+      }
+    }
+
+    /* Phase 3: Cinematic red light sweep traveling across the dimensional faces */
+    @keyframes lightSweep {
+      0% {
+        transform: translateX(-520px) skewX(-24deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.95;
+      }
+      80% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateX(620px) skewX(-24deg);
+        opacity: 0;
+      }
+    }
+
+    /* Secondary directional rim-light pulse */
+    @keyframes rimGlow {
+      0%, 15% {
+        opacity: 0;
+      }
+      55% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0.72;
+      }
+    }
+
+    /* Phase 4: Widely spaced uppercase ORIGINALS wordmark reveal */
+    @keyframes wordmarkReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+        letter-spacing: 0.8em;
+      }
+      60% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0.62em;
+      }
+    }
+
+    /* Subtle hold & atmospheric settle */
+    .anim-bloom {
+      animation: bloomEmerge 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-rays {
+      animation: volumetricRays 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-monogram {
+      animation: monogramReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .anim-sweep {
+      animation: lightSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) 0.65s both;
+    }
+
+    .anim-rim {
+      animation: rimGlow 1.6s ease-out 0.25s both;
+    }
+
+    .anim-wordmark {
+      animation: wordmarkReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.85s both;
+    }
+
+    /* Respect reduced motion while keeping final locked composition visible */
+    @media (prefers-reduced-motion: reduce) {
+      .anim-bloom,
+      .anim-rays,
+      .anim-monogram,
+      .anim-rim,
+      .anim-wordmark {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .anim-sweep {
+        animation: none !important;
+        opacity: 0 !important;
+      }
+    }
+  
+:focus-visible{outline:2px solid #E50914;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

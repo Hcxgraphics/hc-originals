@@ -1,0 +1,12 @@
+[data-case]{cursor:pointer}
+.hc-case,.profile-switch-pill,.hc-profiles nav a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.2)!important;backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #ffffff1f,0 8px 24px #0006;color:#fff}
+.hc-case{width:fit-content;margin:12px 0;padding:10px 20px;border-radius:99px;font:600 14px sans-serif;position:relative;z-index:5}
+.hc-case:hover,.profile-switch-pill:hover{background:rgba(229,9,20,.35)!important}
+.hc-profiles nav a[aria-current]{background:#E50914!important}
+/* one section per laptop screen; taller sections still scroll */
+@media (min-width:1024px){main section[id]:not(#the-end){min-height:100svh;align-content:center;scroll-margin-top:0}}
+/* pop-ups: centred above the navigation, with space on every side */
+[id$="-modal"].fixed{z-index:300!important;padding:48px clamp(16px,5vw,64px)!important}
+[id$="-modal"].fixed>:not(.absolute){max-height:calc(100dvh - 96px)!important;max-width:min(1100px,100%)!important;overflow-y:auto!important;margin:auto}
+[id$="-modal"] button[aria-label*="lose" i],[id$="-modal"] button[aria-label*="ack" i]{position:fixed!important;top:12px!important;right:12px!important;left:auto!important;bottom:auto!important;margin:0!important;z-index:20}
+#exhibit-lightbox{z-index:300!important;padding:40px clamp(16px,5vw,64px)!important}

@@ -1,0 +1,9 @@
+.hc-fab,.hc-menu{display:none}
+.hc-figma{display:block;margin:8px 0;color:#fff;text-decoration:underline;font:600 13px sans-serif;text-align:center}
+@media (max-width:767px){
+.hc-fab{display:block;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:200;padding:12px 18px;border-radius:99px;background:#E50914;color:#fff;font:700 14px sans-serif}
+.hc-menu{display:grid;position:fixed;left:16px;right:16px;bottom:76px;z-index:200;padding:8px;border-radius:16px;background:rgba(12,12,14,.96);border:1px solid #ffffff22}
+.hc-menu a{padding:12px;color:#fff;font:600 16px sans-serif}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){a[class*="rounded"],button[class*="rounded"]{transition:translate .25s,box-shadow .25s}a[class*="rounded"]:hover,button[class*="rounded"]:hover{translate:0 -2px;box-shadow:0 8px 24px #e5091433}}
+.hc-appear{opacity:0!important;translate:0 28px}
+.hc-appear.hc-in{opacity:1!important;translate:0 0;transition:opacity .9s cubic-bezier(.22,1,.36,1),translate .9s cubic-bezier(.22,1,.36,1)!important}

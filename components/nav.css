@@ -1,0 +1,16 @@
+@view-transition{navigation:auto}
+.hc-nav{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;gap:24px;padding:14px clamp(16px,4vw,48px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.hc-nav.solid,.hc-nav:hover{background:rgba(10,10,11,.78);backdrop-filter:blur(16px);border-color:#ffffff1a;box-shadow:0 8px 30px #0008}
+.hc-nav .logo{height:24px;width:auto}.hc-nav .avatar{width:32px;height:32px;border-radius:6px}
+.hc-nav nav{display:flex;gap:24px;margin-right:auto}
+.hc-nav nav a{color:#d4d4d4;font-size:14px;padding:6px 0;border-bottom:2px solid transparent}
+.hc-nav nav a[aria-current]{color:#fff;border-color:#E50914}
+.hc-nav button{display:none;color:#fff;font-size:22px;width:44px;height:44px}
+section[id]{scroll-margin-top:72px}
+@media(max-width:1023px){.hc-nav button{display:block}.hc-nav>a:first-child{margin-right:auto}
+.hc-nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:4px;padding:12px 16px;background:#0a0a0bf7}.hc-nav nav.open{display:flex}}
+.hc-profiles{display:grid;justify-items:center;gap:18px;padding:40px 16px 96px;background:#000;color:#fff;font:600 14px sans-serif}
+.hc-profiles p,.hc-profiles nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;overflow-wrap:anywhere}
+.hc-profiles nav a,.hc-profiles .next{padding:12px 18px;border:1px solid #ffffff55;border-radius:99px}
+.hc-profiles a[aria-current],.hc-profiles .next{background:#E50914;border-color:#E50914}
+iframe[src*="figma.com"]{opacity:1!important;visibility:visible!important;filter:none!important;min-height:420px}

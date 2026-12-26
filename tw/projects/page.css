@@ -1,0 +1,45 @@
+@config "./tailwind.config.js";
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Seamless gradient blend from artwork into pure black background */
+    .artwork-blend-right {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.72) 82%, #000000 100%);
+    }
+    .artwork-blend-bottom {
+      background: linear-gradient(0deg, #000000 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Poster card bottom scrim for readable title + category */
+    .poster-scrim {
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.62) 52%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Smooth artwork & text swap animation */
+    @keyframes titleFadeIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .detail-animate {
+      animation: titleFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Hide scrollbar cleanly on horizontal carousel */
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-track { -ms-overflow-style: none; scrollbar-width: none; }
+  
+:focus-visible{outline:2px solid #E50914;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

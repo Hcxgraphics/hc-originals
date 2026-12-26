@@ -1,0 +1,128 @@
+@config "./tailwind.config.js";
+
+    [hidden] { display: none !important; }
+
+    /* =========================================================================
+       6.8s CONTINUOUS OPENING SEQUENCE:
+       Scene 1 (0.0s–3.1s): HC Originals 3D Intro Reveal & Hold
+       Scene 2 (3.1s–4.6s): Scale-upward / Fade Transition
+       Scene 3 (3.8s–6.8s): Who's Watching? Heading + Staggered Profile Avatars
+       ========================================================================= */
+
+    /* Scene 1: Atmospheric Crimson Bloom */
+    @keyframes scene1Bloom {
+      0% { opacity: 0; transform: scale(0.8); }
+      25% { opacity: 0.85; transform: scale(1.02); }
+      60% { opacity: 0.72; transform: scale(1); }
+      82% { opacity: 0.65; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.92); }
+    }
+
+    /* Scene 1: 3D HC Monogram Emerge -> Hold -> Scale-Upward Exit (Scene 2) */
+    @keyframes scene1Monogram {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(0);
+        filter: brightness(0.35) contrast(1.25) drop-shadow(0 0 0px rgba(229, 9, 20, 0));
+      }
+      24% {
+        opacity: 1;
+        transform: scale(1.01) translateY(0);
+        filter: brightness(1.06) contrast(1.06) drop-shadow(0 0 42px rgba(229, 9, 20, 0.45));
+      }
+      66% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: brightness(1.04) contrast(1.04) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 32px rgba(229, 9, 20, 0.34));
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.76) translateY(-56px);
+        filter: brightness(0.8) contrast(1.05) drop-shadow(0 0 12px rgba(229, 9, 20, 0.1));
+      }
+    }
+
+    /* Scene 1: Light Sweep across 3D HC */
+    @keyframes scene1Sweep {
+      0% { transform: translateX(-520px) skewX(-24deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      80% { opacity: 0.9; }
+      100% { transform: translateX(620px) skewX(-24deg); opacity: 0; }
+    }
+
+    /* Scene 1: ORIGINALS Wordmark -> Hold -> Exit */
+    @keyframes scene1Wordmark {
+      0% { opacity: 0; transform: translateY(8px); letter-spacing: 0.8em; }
+      28% { opacity: 1; transform: translateY(0); letter-spacing: 0.62em; }
+      70% { opacity: 1; transform: translateY(0); letter-spacing: 0.62em; }
+      100% { opacity: 0; transform: translateY(-28px) scale(0.9); letter-spacing: 0.62em; }
+    }
+
+    /* Scene 2 -> 3: Upper-Left Brand Mark Reveal */
+    @keyframes brandHeaderEnter {
+      0% { opacity: 0; transform: translateY(-8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scene 2 -> 3: "Who's watching?" Heading Reveal */
+    @keyframes headingEnter {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scene 3: Staggered Profile Card Entrance */
+    @keyframes profileEnter {
+      0% { opacity: 0; transform: scale(0.9) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Scene 3: Manage Profiles Button Reveal */
+    @keyframes manageEnter {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-scene1-bloom { animation: scene1Bloom 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-scene1-monogram { animation: scene1Monogram 4.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .anim-scene1-sweep { animation: scene1Sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) 0.85s both; }
+    .anim-scene1-wordmark { animation: scene1Wordmark 3.0s cubic-bezier(0.16, 1, 0.3, 1) 1.35s both; }
+
+    .anim-brand-header { animation: brandHeaderEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 3.7s both; }
+    .anim-heading { animation: headingEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 3.9s both; }
+    .anim-profile-1 { animation: profileEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 4.35s both; }
+    .anim-profile-2 { animation: profileEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 4.6s both; }
+    .anim-profile-3 { animation: profileEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 4.85s both; }
+    .anim-profile-4 { animation: profileEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 5.1s both; }
+    .anim-manage { animation: manageEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) 5.55s both; }
+
+    /* Profile Click Cinematic Zoom-Out Transition */
+    .stage-exiting {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease-in;
+      transform: scale(1.14);
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-scene1-bloom,
+      .anim-scene1-monogram,
+      .anim-scene1-sweep,
+      .anim-scene1-wordmark {
+        display: none !important;
+      }
+      .anim-brand-header,
+      .anim-heading,
+      .anim-profile-1,
+      .anim-profile-2,
+      .anim-profile-3,
+      .anim-profile-4,
+      .anim-manage {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  
+:focus-visible{outline:2px solid #E50914;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

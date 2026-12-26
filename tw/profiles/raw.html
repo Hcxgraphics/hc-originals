@@ -1,0 +1,172 @@
+
+<main class="relative min-h-[1024px] w-full bg-surface overflow-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen" id="experience-root">
+<!-- =======================================================================
+         SCENE 1 & 2: HC ORIGINALS OPENING IDENT & TRANSITION LAYER
+         ======================================================================= -->
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center" id="intro-overlay">
+<!-- Atmospheric Crimson Bloom -->
+<div class="anim-scene1-bloom absolute inset-0 flex items-center justify-center">
+<svg class="w-full max-w-5xl h-auto" fill="none" viewbox="0 0 1200 720">
+<defs>
+<radialgradient cx="50%" cy="48%" id="introBloomGrad" r="46%">
+<stop offset="0%" stop-color="#E50914" stop-opacity="0.34"></stop>
+<stop offset="35%" stop-color="#930007" stop-opacity="0.16"></stop>
+<stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<rect fill="url(#introBloomGrad)" height="720" width="1200"></rect>
+</svg>
+</div>
+<!-- 3D HC Monogram + ORIGINALS Lockup -->
+<div class="relative z-10 flex flex-col items-center justify-center gap-gutter-xl">
+<div class="anim-scene1-monogram">
+<svg class="w-[460px] md:w-[560px] h-auto overflow-visible" fill="none" viewbox="0 0 640 340">
+<defs>
+<lineargradient id="hcFaceGrad" x1="12%" x2="88%" y1="8%" y2="92%">
+<stop offset="0%" stop-color="#FF2E38"></stop>
+<stop offset="30%" stop-color="#E50914"></stop>
+<stop offset="72%" stop-color="#C20710"></stop>
+<stop offset="100%" stop-color="#8A0309"></stop>
+</lineargradient>
+<lineargradient id="sweepBeam" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+<stop offset="35%" stop-color="#FF5447" stop-opacity="0.22"></stop>
+<stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.62"></stop>
+<stop offset="65%" stop-color="#FF5447" stop-opacity="0.24"></stop>
+<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+</lineargradient>
+<g id="hc-geometry">
+<path d="M155 48 H196 V147 H255 V48 H296 V282 Q275 283.5 255 285 V186 H196 V290 Q175 293 155 296 Z"></path>
+<path d="M414 44 C454 44 480 68 485 118 H442 C439 94 428 82 412 82 C386 82 374 114 374 170 C374 226 386 254 412 254 C429 254 440 242 444 222 H485 C479 270 453 294 414 294 C358 294 332 246 332 170 C332 94 358 44 414 44 Z"></path>
+</g>
+<clippath id="hc-face-clip">
+<use href="#hc-geometry"></use>
+</clippath>
+</defs>
+<!-- 3D Extrusion Depth Slices -->
+<g>
+<use fill="#230001" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(16, 19.5) scale(0.96)"></use>
+<use fill="#3E0002" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(12, 14.5) scale(0.97)"></use>
+<use fill="#5E0003" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(8, 9.5) scale(0.98)"></use>
+<use fill="#840206" href="#hc-geometry" style="transform-origin: 320px 170px;" transform="translate(4, 4.5) scale(0.99)"></use>
+</g>
+<!-- Front Face -->
+<use fill="url(#hcFaceGrad)" href="#hc-geometry"></use>
+<!-- Light Sweep -->
+<g clip-path="url(#hc-face-clip)">
+<rect class="anim-scene1-sweep" fill="url(#sweepBeam)" height="420" style="mix-blend-mode: screen;" width="190" x="0" y="-40"></rect>
+</g>
+</svg>
+</div>
+<p class="anim-scene1-wordmark font-wordmark text-wordmark-sm uppercase text-on-surface pl-[0.62em]" data-component-id="typography-wordmark" data-component-type="typography" data-component-variant="wordmark" data-design-text-token="wordmark-sm">ORIGINALS</p>
+</div>
+</div>
+<!-- =======================================================================
+         SCENE 3: AUTHENTIC NETFLIX-INSPIRED "WHO'S WATCHING?" INTERFACE
+         ======================================================================= -->
+<div class="relative z-10 min-h-[1024px] w-full flex flex-col justify-between px-stage-margin py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen" id="profiles-stage">
+<!-- Upper-Left Branding: HC ORIGINALS in bold red uppercase -->
+<header class="anim-brand-header flex items-center justify-between">
+<button class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface rounded-sm" id="replay-brand-btn" title="Replay opening ident" type="button">
+<img alt="HC Originals" class="h-8 w-auto object-contain shrink-0" src="/assets/86c3fcd5f1.png"/>
+</button>
+</header>
+<!-- Centered Profile Selection Stage -->
+<section class="flex-1 flex flex-col items-center justify-center gap-section my-auto">
+<!-- Large Centered White Heading -->
+<h1 class="anim-heading font-headline text-display-lg font-medium text-on-surface text-center" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg">Who's watching?</h1>
+<!-- Four Horizontally Aligned Square Profile Avatars -->
+<div class="grid grid-cols-4 gap-gutter-xl items-start justify-center">
+<!-- Profile 1: Developer -->
+<button class="profile-card anim-profile-1 group flex flex-col items-center gap-gutter-md focus-visible:outline-none" data-profile="Developer" type="button">
+<div class="w-40 h-40 rounded overflow-hidden border-2 border-transparent transition-all duration-surface-enter group-hover:scale-105 group-hover:border-on-surface group-focus-visible:scale-105 group-focus-visible:border-on-surface bg-surface-container">
+<img alt="Developer profile avatar" class="w-full h-full object-cover" loading="lazy" src="/assets/c4e0ef214d.jpg"/>
+</div>
+<span class="font-body text-body-md text-on-surface-muted transition-colors duration-surface-enter group-hover:text-on-surface group-focus-visible:text-on-surface" data-design-text-token="body-md">Developer</span>
+</button>
+<!-- Profile 2: Designer -->
+<button class="profile-card anim-profile-2 group flex flex-col items-center gap-gutter-md focus-visible:outline-none" data-profile="Designer" type="button">
+<div class="w-40 h-40 rounded overflow-hidden border-2 border-transparent transition-all duration-surface-enter group-hover:scale-105 group-hover:border-on-surface group-focus-visible:scale-105 group-focus-visible:border-on-surface bg-surface-container">
+<img alt="Designer profile avatar" class="w-full h-full object-cover" loading="lazy" src="/profiles/images/image_1.png"/>
+</div>
+<span class="font-body text-body-md text-on-surface-muted transition-colors duration-surface-enter group-hover:text-on-surface group-focus-visible:text-on-surface" data-design-text-token="body-md">Designer</span>
+</button>
+<!-- Profile 3: Product Manager -->
+<button class="profile-card anim-profile-3 group flex flex-col items-center gap-gutter-md focus-visible:outline-none" data-profile="Product Manager" type="button">
+<div class="w-40 h-40 rounded overflow-hidden border-2 border-transparent transition-all duration-surface-enter group-hover:scale-105 group-hover:border-on-surface group-focus-visible:scale-105 group-focus-visible:border-on-surface bg-surface-container">
+<img alt="Product Manager profile avatar" class="w-full h-full object-cover" loading="lazy" src="/profiles/images/image_2.png"/>
+</div>
+<span class="font-body text-body-md text-on-surface-muted transition-colors duration-surface-enter group-hover:text-on-surface group-focus-visible:text-on-surface" data-design-text-token="body-md">Product Manager</span>
+</button>
+<!-- Profile 4: Just About Me? -->
+<button class="profile-card anim-profile-4 group flex flex-col items-center gap-gutter-md focus-visible:outline-none" data-profile="Just About Me?" type="button">
+<div class="w-40 h-40 rounded overflow-hidden border-2 border-transparent transition-all duration-surface-enter group-hover:scale-105 group-hover:border-on-surface group-focus-visible:scale-105 group-focus-visible:border-on-surface bg-surface-container">
+<img alt="Just About Me profile avatar" class="w-full h-full object-cover" loading="lazy" src="/profiles/images/image_3.png"/>
+</div>
+<span class="font-body text-body-md text-on-surface-muted transition-colors duration-surface-enter group-hover:text-on-surface group-focus-visible:text-on-surface" data-design-text-token="body-md">Just About Me?</span>
+</button>
+</div>
+<!-- Manage Profiles Button -->
+<div class="anim-manage pt-gutter-md">
+<button class="px-gutter-xl py-gutter-sm border border-on-surface-muted/70 text-on-surface-muted font-label text-label-md uppercase tracking-widest transition-colors duration-state-change hover:border-on-surface hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" id="manage-profiles-btn" type="button">
+<span data-design-text-token="label-md">Manage Profiles</span>
+</button>
+</div>
+</section>
+<!-- Minimal Bottom Spacer for True Optical Centering -->
+<div aria-hidden="true" class="h-8"></div>
+</div>
+<!-- =======================================================================
+         PROFILE SELECTION TRANSITION OVERLAY (ON CLICK)
+         ======================================================================= -->
+<div class="absolute inset-0 z-40 bg-surface flex flex-col items-center justify-center gap-gutter-lg" hidden="" id="nav-transition">
+<div class="w-12 h-12 rounded-full border-2 border-primary border-t-transparent animate-spin"></div>
+<p class="font-body text-body-md text-on-surface" data-design-text-token="body-md" id="nav-status">
+        Entering portfolio experience...
+      </p>
+<button class="px-gutter-lg py-gutter-sm rounded border border-on-surface-muted/60 text-on-surface font-label text-label-md uppercase hover:border-on-surface transition-colors" id="reset-sequence-btn" type="button">
+<span data-design-text-token="label-md">Replay Intro Sequence</span>
+</button>
+</div>
+</main>
+
+
+    (function () {
+      var introOverlay = document.getElementById('intro-overlay');
+      var profilesStage = document.getElementById('profiles-stage');
+      var navTransition = document.getElementById('nav-transition');
+      var navStatus = document.getElementById('nav-status');
+      var replayBtn = document.getElementById('replay-brand-btn');
+      var resetBtn = document.getElementById('reset-sequence-btn');
+
+      function replayAll() {
+        navTransition.hidden = true;
+        profilesStage.classList.remove('stage-exiting');
+        introOverlay.hidden = false;
+
+        var animated = document.querySelectorAll(
+          '.anim-scene1-bloom, .anim-scene1-monogram, .anim-scene1-sweep, .anim-scene1-wordmark, ' +
+          '.anim-brand-header, .anim-heading, .anim-profile-1, .anim-profile-2, .anim-profile-3, .anim-profile-4, .anim-manage'
+        );
+        animated.forEach(function (el) {
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+      }
+
+      document.querySelectorAll('.profile-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var profileName = card.getAttribute('data-profile') || 'Portfolio';
+          profilesStage.classList.add('stage-exiting');
+          setTimeout(function () {
+            navStatus.textContent = 'Loading ' + profileName + ' experience...';
+            navTransition.hidden = false;
+          }, 520);
+        });
+      });
+
+      if (replayBtn) replayBtn.addEventListener('click', replayAll);
+      if (resetBtn) resetBtn.addEventListener('click', replayAll);
+    })();
+  

@@ -1,0 +1,556 @@
+
+<main class="relative min-h-[1024px] w-full bg-surface overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- =======================================================================
+         TOP NAVIGATION (Consistent with Developer Homepage)
+         ======================================================================= -->
+<header class="sticky top-0 inset-x-0 z-40 bg-surface/90 border-b border-on-surface/10 px-gutter-lg md:px-stage-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-xl md:gap-section">
+<a class="inline-flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface rounded-sm" href="/developer/">
+<img alt="HC Originals" class="h-8 w-auto object-contain shrink-0" src="/assets/86c3fcd5f1.png"/>
+</a>
+<nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+<a class="font-body text-body-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="body-md" href="/developer/">Home</a>
+<a class="font-body text-body-md text-on-surface border-b-2 border-primary pb-gutter-xs" data-design-text-token="body-md" href="#projects">Projects</a>
+<a class="font-body text-body-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="body-md" href="#experience">Experience</a>
+<a class="font-body text-body-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="body-md" href="#achievements">Achievements</a>
+<a class="font-body text-body-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="body-md" href="#certifications">Certifications</a>
+<a class="font-body text-body-md text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="body-md" href="#contact">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-gutter-md">
+<!-- Toggle between Expanded Title Detail View & Browse Carousel View -->
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm border border-on-surface/20 bg-surface-container text-on-surface font-label text-label-md uppercase hover:border-on-surface transition-colors whitespace-nowrap shrink-0" id="view-mode-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md">view_carousel</span>
+<span data-design-text-token="label-md" id="view-mode-label">Carousel</span>
+</button>
+<div class="flex items-center gap-gutter-sm">
+<div class="w-8 h-8 rounded overflow-hidden border border-on-surface/30">
+<img alt="Developer profile" class="w-full h-full object-cover" loading="lazy" src="/assets/c4e0ef214d.jpg"/>
+</div>
+<span class="hidden sm:inline font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Developer</span>
+</div>
+</div>
+</header>
+<!-- =======================================================================
+         STATE A: EXPANDED PROJECT DETAIL VIEW (Default with ContextGalaxy)
+         ======================================================================= -->
+<section class="flex-1 flex flex-col justify-between pb-section" id="detail-view">
+<!-- 50/50 Split Cinematic Title Detail Area -->
+<div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl px-gutter-lg md:px-stage-margin pt-gutter-xl pb-section">
+<!-- LEFT SIDE (~50%): Large Cinematic Landscape Project Slideshow -->
+<div class="lg:col-span-6 relative rounded overflow-hidden bg-surface-container aspect-video group" id="detail-media-wrap">
+<img alt="AiToon cinematic artwork" class="w-full h-full object-cover detail-animate transition-opacity duration-300" id="detail-artwork" loading="lazy" src="/projects/images/image_1.png"/>
+<div aria-hidden="true" class="artwork-blend-right pointer-events-none absolute inset-0 hidden lg:block"></div>
+<div aria-hidden="true" class="artwork-blend-bottom pointer-events-none absolute inset-x-0 bottom-0 h-28"></div>
+<!-- Slideshow Prev / Next Controls (Shown when project has 2+ images) -->
+<button aria-label="Previous project image" class="absolute left-gutter-md top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/70 border border-on-surface/20 text-on-surface opacity-80 hover:opacity-100 hover:bg-primary hover:border-primary transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" hidden="" id="slide-prev" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md">chevron_left</span>
+</button>
+<button aria-label="Next project image" class="absolute right-gutter-md top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface/70 border border-on-surface/20 text-on-surface opacity-80 hover:opacity-100 hover:bg-primary hover:border-primary transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" hidden="" id="slide-next" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md">chevron_right</span>
+</button>
+<!-- Slideshow Caption & Indicator Dots -->
+<div class="absolute inset-x-0 bottom-gutter-md px-gutter-lg z-20 flex items-center justify-between gap-gutter-md" hidden="" id="slide-controls">
+<span class="font-mono text-mono-sm text-on-surface/90 bg-surface/70 border border-on-surface/15 px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="mono-sm" id="slide-label">Cover</span>
+<div aria-label="Project slides" class="flex items-center gap-gutter-xs" id="slide-dots" role="tablist"></div>
+</div>
+</div>
+<!-- RIGHT SIDE (~50%): Title, Metadata, Description, Tech Stack & Watch Button -->
+<div class="lg:col-span-6 flex flex-col gap-gutter-lg lg:pl-gutter-lg detail-animate" id="detail-info">
+<!-- HC Originals Series Eyebrow -->
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="inline-block w-1.5 h-4 bg-primary"></span>
+<span class="font-label text-label-md uppercase tracking-widest text-crimson-glow" data-design-text-token="label-md">HC Originals Production</span>
+</div>
+<!-- Project Title -->
+<h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg" id="detail-title">ContextGalaxy</h1>
+<!-- Year & Category Metadata -->
+<div class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-on-surface">
+<span class="tabular-nums" data-design-text-token="mono-sm" id="detail-year">2026</span>
+<span aria-hidden="true" class="text-primary">·</span>
+<span data-design-text-token="mono-sm" id="detail-category">AI / ML · Knowledge Graphs</span>
+</div>
+<!-- Project Description -->
+<p class="font-body text-body-md text-on-surface/90 max-w-prose text-pretty" data-design-text-token="body-md" id="detail-description">
+            An intelligent knowledge graph platform for personalized LLMs, enabling context retention and retrieval through semantic search, embeddings and intelligent memory management.
+          </p>
+<!-- Project Highlights (Shown when project provides highlights) -->
+<div class="flex flex-col gap-gutter-xs pt-gutter-xs" hidden="" id="detail-highlights-wrap">
+<span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Project Highlights</span>
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-xs" id="detail-highlights"></ul>
+</div>
+<!-- Technology Stack (Streaming Metadata Style) -->
+<div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+<span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Technology Stack</span>
+<p class="font-mono text-mono-sm text-on-surface/85 text-balance" data-design-text-token="mono-sm" id="detail-tech">
+              LangGraph · FastAPI · PostgreSQL · OpenRouter · Next.js · TypeScript · React Flow
+            </p>
+</div>
+<!-- Prominent Red Primary CTA & Optional Secondary Source Button -->
+<div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+<a class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change hover:bg-crimson-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" data-github-placeholder="GITHUB_URL_CONTEXTGALAXY" href="#github-contextgalaxy" id="detail-github-btn" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span data-design-text-token="label-md">WATCH ON GITHUB</span>
+</a>
+<a class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm border border-on-surface/30 bg-surface-container text-on-surface font-label text-label-md uppercase tracking-wider transition-colors duration-state-change hover:border-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" hidden="" href="#source" id="detail-secondary-btn" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md">code</span>
+<span data-design-text-token="label-md">VIEW SOURCE CODE</span>
+</a>
+</div>
+</div>
+</div>
+<!-- SECTION 5: MORE PROJECTS TO EXPLORE (Horizontal Row Below Detail) -->
+<section aria-label="More projects to explore" class="px-gutter-lg md:px-stage-margin flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<h2 class="font-label text-label-md uppercase tracking-widest text-on-surface" data-design-text-token="label-md">MORE PROJECTS TO EXPLORE</h2>
+<span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Select a title to preview</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch" id="more-projects-row">
+<!-- Populated dynamically from the 4 remaining projects -->
+</div>
+</section>
+</section>
+<!-- =======================================================================
+         STATE B: DEFAULT FEATURED PROJECTS CAROUSEL VIEW
+         ======================================================================= -->
+<section class="flex-1 flex flex-col justify-center px-gutter-lg md:px-stage-margin py-section gap-gutter-xl" hidden="" id="carousel-view">
+<div class="flex items-end justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-sm">
+<h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">FEATURED PROJECTS</h1>
+<p class="font-body text-body-md text-on-surface-muted max-w-prose" data-design-text-token="body-md">
+            A collection of things I've imagined, engineered and brought to life.
+          </p>
+</div>
+<!-- Subtle Left / Right Carousel Controls -->
+<div class="flex items-center gap-gutter-sm">
+<button aria-label="Scroll projects left" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-on-surface/15 text-on-surface hover:bg-primary hover:border-primary transition-colors" id="carousel-prev" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md">chevron_left</span>
+</button>
+<button aria-label="Scroll projects right" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-on-surface/15 text-on-surface hover:bg-primary hover:border-primary transition-colors" id="carousel-next" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-body-md">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Scrollable 5-Project Carousel -->
+<div class="carousel-track flex gap-gutter-lg overflow-x-auto pb-gutter-md snap-x snap-mandatory" id="carousel-track">
+<!-- Populated with all 5 cinematic project posters -->
+</div>
+</section>
+</main>
+
+
+    (function () {
+      var projects = [
+        {
+          id: 'contextgalaxy',
+          shortTitle: 'ContextGalaxy',
+          title: 'Context Galaxy — A Graph-Based AI Memory Workspace',
+          year: '2026',
+          category: 'AI / ML · Knowledge Graphs',
+          description: 'Conversations evolve into explorable galaxies. Context Galaxy is a semantic memory system that transforms conversations into an interactive knowledge graph, allowing AI to understand evolving interests, priorities and learning journeys over time.',
+          highlights: [
+            'Interactive React Flow galaxy with glowing topic nodes and relationships.',
+            'PostgreSQL property graph with 384-D sentence-transformer embeddings.',
+            'Topic crystallization & semantic deduplication (0.82 cosine threshold).',
+            'Dual-source intent extraction via spaCy & Groq + Context Jar sidebar.',
+            'Adaptive FastAPI SSE streaming chat with full conversation management.',
+            'Three-layer memory: raw logs → semantic context graph → visual galaxy.'
+          ],
+          tech: 'Next.js 14 · TypeScript · FastAPI · Python · PostgreSQL · SQLAlchemy · LangChain · LangGraph · React Flow · Framer Motion · Pydantic · OpenRouter · Groq · spaCy · Sentence Transformers · httpx · Tailwind CSS',
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCzfpxMQ6hJcHhErONGZqi6Rtoup1ITrlz732yLZ9N5TYhJaatVXUa_HUPG6QsBVEiAhGdoUUjMGqWSJJgz-w6rBJ9nL0um_vdOkiOjqoy6vtYKOEH4XMXAq5pfahwJbrPUDbT4tBAaZrhcXMJB28NAziaNvox2e1HxXrEQmU_W3E83qMJiiPuIF93lKFgjUBXiOTDXzPLMJTK0jEhXSRA8U5jgj07mXL9f5ObUPARktn_mFBg7ujhZ0fU',
+          galleryFirst: true,
+          gallery: [
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrB3BvsGA-CI-KC8wPoOaiINcq5zoVFEXMiPGkRTZfz_aXe1LmNq8UOyvyqbce3hKP4k-opmAxCkEVmbrSTK4eL7VyF4D2wKgW-7Rj4x_7d8kIjjFEjbj7KhvMaaEI5n_jbLT-b3f2dug1MmdtBEsLbxp4r7OHq02e7IALfjrhK3MmUWACfz1HNEKIpC3Op8O8_vz5-ACcxc6ahGYeDzn6qBZu90jsBoY6gPScYm648W1RAE_ZMXFj15jg',
+              label: 'Landing Experience',
+              alt: 'Context Galaxy landing page preview',
+              durationMs: 22000
+            },
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrBl4yWReZnxCyYrunID4Wttk5Ftj1cqbP6P_B62BK52Kq4zVEaJiiFw7GwjXR4slfbJv5of4TT1Qkk-_28dEHJHdzRKIIVFyGRnWdKHeE4h_Wg9lYChXuKMMdUIHBoQsbAlHICVz1L_DENwlGa636WxcnM1jQpSbCD3QWx5ENQH6cB3UOAYSCCErRhs9B0JREPu6KALrUfXB0wSyfTasFVOnUQcQavhdZWJ7JcUbimgnnJohklh6mp-ag',
+              label: 'Galaxy Map',
+              alt: 'Context Galaxy interactive knowledge graph map',
+              durationMs: 60000
+            }
+          ],
+          githubHref: 'https://github.com/Hcxgraphics/Context-Galaxy',
+          ctaLabel: 'EXPLORE THE GALAXY ↗',
+          githubPlaceholder: 'GITHUB_URL_CONTEXTGALAXY'
+        },
+        {
+          id: 'aitoon',
+          shortTitle: 'AiToon',
+          title: 'AiToon — Agentic AI Comic Editor Studio',
+          year: '2026',
+          category: 'Agentic AI · Generative AI',
+          description: 'Transform story ideas into fully illustrated, multi-panel comics using AI.',
+          highlights: [
+            'AI-powered story and scene generation.',
+            'Consistent character memory across comic panels.',
+            'Automated dialogue and visual generation.',
+            'Multi-model image generation with retry and fallback mechanisms.',
+            'Parallel panel rendering and individual panel regeneration.',
+            'Interactive comic editor.'
+          ],
+          tech: 'Next.js · React · FastAPI · Python · LangGraph · Groq · Gemini · OpenRouter · Pixazo · Flux · SDXL · MongoDB',
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCFPbfEx-istH-pD3rFWLOBLbUozffsLguCuF_8C1jgjbPkmo27F3LW9au8Z7LhRlkhTh2-L9CmdkfTe0eaVaaz1_zqlIvut-r4sHGgPUkVW_6lKf4oEYRzi1ZWec0XNvMbszxM-bkcFtag2qVy2pQ5Muvjnw2k_6a4nqfau729s1Oc1l0Y1NJs-BpErVgAQdoqVueEoXMo4qmKLv2msLFMnb0DZOmiaogW2jr43cusFoba6_hb1vgNU5o',
+          gallery: [
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrBU3ei5GX5b_6YaGVWRlu7CEndsEtsw0zcErhyborI2PRKjoeFc4lH7UlfB5_Y-R57RuYRdxH5z_6N4rZJfx60-7vtgTdVbpUQBIWF_qp0_fOA1yWWf0SJJpOYwuW7MhrZum55TcpD8TLkmRQIMPgosvABUOqePjq8hcckVlsq88-Nj0_LLWWZbYdoGxdXX6lyAmiuUWtD8H8v-eyCBwfttkE7J7Q3z6CVE8zdSCER_IX489AroPKF2W20',
+              label: 'Landing Page',
+              alt: 'AiToon Landing Page interface'
+            },
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrDhO1KF5z48CLd9F-6kTIf-GIkcjMA_4U_UXQn2z9xvb1Gh0YTMbflYX__g_vWSW7N81PXSKA8vGgYalTJBK_Bw8FEDl9eFR6oz_CUEaNKfOxckCoOhscdyq4dKu4WxV4Q1MYqzz2gBQix6K-dOPxo1E99pTlsiNEylrIb_seHz0oEtWgj0wFzp-Y9Y4Ji2gmN9JGv1bm-52nf12pihy6YXrLQ91DMO6CniM_b2xX2-fXa4zEmD98DiPxk',
+              label: 'Editor Dashboard',
+              alt: 'AiToon Editor Dashboard interface'
+            }
+          ],
+          githubHref: 'https://github.com/Hcxgraphics/AiToon',
+          githubPlaceholder: 'GITHUB_URL_AITOON'
+        },
+        {
+          id: 'rakshak',
+          shortTitle: 'Rakshak',
+          title: 'Rakshak — AI-Powered Public Safety Surveillance System',
+          year: '2025–2026',
+          category: 'Computer Vision · AI Safety',
+          description: 'Intelligent vision for safer public spaces. A multi-model deep learning surveillance platform designed to detect weapons, violent activities, police presence and accidents through real-time image and video analysis.',
+          highlights: [
+            'Multi-model detection for weapons, violence, police presence and accidents.',
+            'Real-time webcam, image and video inference.',
+            'Intelligent confidence fusion for scene-level threat classification.',
+            'Live analytics dashboard, alerts and detection logs.',
+            'Annotated evidence capture and storage.',
+            'Fault-tolerant inference pipeline with adaptive routing.',
+            '95.8% F1-score — weapon detection (Guns class).',
+            '88.2% F1-score — violence classification.',
+            '83.3% mAP@0.5 — overall detection performance.'
+          ],
+          tech: 'Python · FastAPI · React · Tailwind CSS · YOLOv8 · PyTorch · TensorFlow · Keras · OpenCV',
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDlCpH5jMt6cqsBmNW0RL2pn-yrWO-jfUzOCSL99jXaS7U8fsFx69NL1wuNcDnF9JE27ufCY_B0n9WGpCaoJU4pa9u5_zMn3JNqYo7CrOJElUT-FlRFX7VTvsW8PRnWkQMEk3_-B8Ykdf1NLvFtfijvbyI36GMx75iTCmTIm9-QHhmX1eiCAg0cx3ovXlH7ESh6q1wDuyXDuZnhzOKDd_GZKw3n9wR2E6zzB3Zjvfb7wMLEreZQbbHUc4E',
+          gallery: [
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrAr6ICUvnb2k0UnGFxmvY6EKZikorqkSf0wfj8syuv8vYoA3KxeD13oSTDJth5pqMhdl2b8B5Qgcg0IA_j9XV8_0JDzMMHPOFjJSdjGD2BuxzrBpcB3LWySj1j1gb9v4cxuA_8ar356NCSQl0yS0J551xeodqcb0jVMUwEISnLSXehPXjxZND8-JS7vJAKEwbOmkttnZOibPv0hVhGAyPytLDf6wvF3v-tBhsLX2JOD7SZEW1phN1T5PMk',
+              label: 'Dashboard Preview',
+              alt: 'Rakshak AI Public Safety Command Center dashboard preview'
+            },
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrBuvwenBxWFpt_viLAfiBEmxc3QbN0NSe0nOboXeC9tkbiH6iMd4IbpaO-w6eM3h8OUQl2zoLAvIbItYjx-muSuj3vMaTnyZueKfUNeyTmSzo4wQC58sicQCdj1GxIFF0DgH79Lcvu0VWE9AJqQRrlQeD_u0YXoOu_dP-fSuj8Wx9ecfdwIrdUJ5kd9bdSNkQBZe0FMj0cVshh44lPeyJVgHxhSPI5uM7NDJO6cSdu7uqFcO2WN1GK0g4c',
+              label: 'Analytics Dashboard',
+              alt: 'Rakshak AI Analytics and Insights dashboard'
+            }
+          ],
+          githubHref: 'https://github.com/Hcxgraphics/Rakshak-AI-Survelliance-System/blob/main/assets/landing_readme.png',
+          ctaLabel: 'EXPLORE GITHUB',
+          githubPlaceholder: 'GITHUB_URL_RAKSHAK'
+        },
+        {
+          id: 'missing-portal',
+          shortTitle: 'Missing Person Identification Portal',
+          title: 'Missing Person Identification Portal — AI-Powered Age Progression & Identification System',
+          year: '2026',
+          category: 'Full Stack · AI Identification',
+          description: 'Helping bridge the gap between missing faces and the passage of time. A full-stack AI application that uses GAN-based face aging to generate realistic age-progressed images of missing individuals, supporting identification and research workflows.',
+          highlights: [
+            'GAN-based, identity-preserving face age progression using the LATS framework.',
+            'Animated GIF generation showing facial changes across age stages.',
+            'Support for male and female model checkpoints.',
+            'Interactive portal for missing-person case submissions.',
+            'Historical case dashboard with MongoDB storage.',
+            'FastAPI-powered AI inference pipeline with GPU-accelerated support.',
+            'Asynchronous case logging and modular backend architecture.',
+            'Separate AI inference and dashboard services with identity encoder & latent age transformation.'
+          ],
+          tech: 'Next.js · TypeScript · React · FastAPI · Python · PyTorch · Express.js · MongoDB · Mongoose · GAN · LATS',
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrA6bqYQgsZlAfq-UZrtjcnst4-bscHnB3bUzZeFh4mdkMKyqSCSS-Kgi5mcQbr7Qq8InaJLGg2EUw8hZNmmH9jm5YjapHfY1XtCqjH9fJUz7zb0JadZJfrLc0KKpPEWlw85Y2GRiE1JhyTMMTs6BD7piQoJmMezRWQk_XU6YJFOQdk75VUWVv4qQnDSH2t2XTe82KMeeEsBT-sjEUGli78uP7cp9bvenGZDT-zKGAebcwHoe4HuhlW6-A',
+          gallery: [
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrA6egvsxVEBThBB-Gfv4gtmXEunricna_ZPzLmDKgTd3tU1pCExRofCtBIIqL6CBuhndoFktV8B2p9-83Q5Vb7N3IZeNvGCHQ1PSLYUyioN3ikU-ltOq1rjMni4r_MllVkP8UkEjQRojqXR67mFB0B7M8fO4prRz3vsvYYDVfc2kMTxRBAGlq8DbwWNxKqsyHzRE6wKhY5_p9GxTtY4dYnJc99Mk2MYc-2iw0ZVgdo0xNRNxFnzv8PVgCc',
+              label: 'Portal Interface',
+              alt: 'Missing Person Identification Portal web interface'
+            },
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrC0bpKInzpaIxwT5CXzYcTUJR1Z-p5pKibsd9IGNcTzykh3ac_y6qwkCgcYy6WAcfPBi9OlRAZ5awyY2HiyPokKaDkmMXcRMgs-CGDW_3ocsuuJPZJNqgurrs2xaL7YtAMRBTzFr4bC-ZbnGkONKVODptXyR2gR7P72PZocK5xjRi9W-05mUXjEFf_xuTc_lERZ8VLxOdj8md12O9H9yKT88Sddc-iMWL8pavEFKpglRm4pcvZ9ssbxWVY',
+              label: 'Age Progression Output',
+              alt: 'GAN-based age progression animated GIF output'
+            }
+          ],
+          githubHref: 'https://missing-person-portal.vercel.app/',
+          ctaLabel: 'OPEN PORTAL ↗',
+          secondaryHref: 'https://github.com/Hcxgraphics/Missing_PersonPortal',
+          secondaryLabel: 'VIEW SOURCE CODE ↗',
+          githubPlaceholder: 'GITHUB_URL_MISSING_PERSON_PORTAL'
+        },
+        {
+          id: 'margsetu',
+          shortTitle: 'MargSetu',
+          title: 'MargSetu — Smart Ambulance Routing & Emergency Analytics Platform',
+          year: '2026',
+          category: 'Data Engineering · Emergency Analytics',
+          description: 'A real-time emergency analytics platform integrating ambulance telemetry, patient vitals, traffic feeds and hospital capacity to support intelligent risk scoring, hospital recommendations and route optimization.',
+          tech: 'Python · FastAPI · PostgreSQL · SQL · MQTT',
+          poster: 'https://lh3.googleusercontent.com/aida/ALJJyrC20bAoVhje42ufhi6-HM_iCBGwWFa1mAcFoShieK1kRvRUgi_QcFFhfVFWqFKCajGo51upvIeCeXKmLzBmIyT24QARaiVmMAm7VcHefQNRBHwYOA-6KnsJo9rGYLrzR3m4PQA8o3l1E9dm5HrQxapzNaVfLN0NblfBUFpSV6fE8iiG_sEkL8LgdyJm1sjCPYm8iufnVPxosKfM5B-yaC03JMOoYDSd4t_e8uCRsP-zYI8crYsZAgjDMZQ',
+          gallery: [
+            {
+              src: 'https://lh3.googleusercontent.com/aida/ALJJyrD6vwEFu1hv47_mW1VKrulVL4byzEmBlSZVqWiKE70LDRIHaji6qVyTylpWQOnGh_bkM9gPJoWXN-OFNyOQU3qmxQ79FawkR7wqH-_v62LLdEGPxEx_pJtEehdsrsiARKsB9pYL-UeSM3LceGXjV27QZlXrtNVnfPv-Xd3peCfTnsEfP_bg-s5RwCJHc-YV7qhOMI7MXy6o_U52gZkIJdXmTVevI6fwbHeEmpaGOn-p1ThY7TUQ6e5Vcg',
+              label: 'Dashboard UI',
+              alt: 'MargSetu Delhi Smart Ambulance Dashboard UI'
+            }
+          ],
+          githubHref: 'https://github.com/Hcxgraphics/MargSetu',
+          ctaLabel: 'EXPLORE GITHUB',
+          githubPlaceholder: 'GITHUB_URL_MARGSETU'
+        }
+      ];
+
+      var selectedId = 'aitoon';
+      var detailView = document.getElementById('detail-view');
+      var carouselView = document.getElementById('carousel-view');
+      var viewModeBtn = document.getElementById('view-mode-btn');
+      var viewModeLabel = document.getElementById('view-mode-label');
+
+      var detailMediaWrap = document.getElementById('detail-media-wrap');
+      var detailArtwork = document.getElementById('detail-artwork');
+      var slidePrev = document.getElementById('slide-prev');
+      var slideNext = document.getElementById('slide-next');
+      var slideControls = document.getElementById('slide-controls');
+      var slideLabel = document.getElementById('slide-label');
+      var slideDots = document.getElementById('slide-dots');
+      var detailInfo = document.getElementById('detail-info');
+      var detailTitle = document.getElementById('detail-title');
+      var detailYear = document.getElementById('detail-year');
+      var detailCategory = document.getElementById('detail-category');
+      var detailDescription = document.getElementById('detail-description');
+      var detailHighlightsWrap = document.getElementById('detail-highlights-wrap');
+      var detailHighlights = document.getElementById('detail-highlights');
+      var detailTech = document.getElementById('detail-tech');
+      var detailGithubBtn = document.getElementById('detail-github-btn');
+      var detailSecondaryBtn = document.getElementById('detail-secondary-btn');
+      var moreRow = document.getElementById('more-projects-row');
+      var carouselTrack = document.getElementById('carousel-track');
+
+      var activeSlides = [];
+      var activeSlideIndex = 0;
+      var slideTimer = null;
+      var slideHovered = false;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function renderSlide(index, animate) {
+        if (!activeSlides.length) return;
+        activeSlideIndex = ((index % activeSlides.length) + activeSlides.length) % activeSlides.length;
+        var current = activeSlides[activeSlideIndex];
+
+        if (animate && !reducedMotion) {
+          detailArtwork.style.opacity = '0.25';
+          setTimeout(function () {
+            detailArtwork.src = current.src;
+            detailArtwork.alt = current.alt;
+            detailArtwork.style.opacity = '1';
+          }, 120);
+        } else {
+          detailArtwork.src = current.src;
+          detailArtwork.alt = current.alt;
+          detailArtwork.style.opacity = '1';
+        }
+
+        if (slideLabel) slideLabel.textContent = current.label;
+        if (slideDots) {
+          Array.prototype.forEach.call(slideDots.children, function (dot, idx) {
+            var isActive = idx === activeSlideIndex;
+            dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            dot.className = isActive
+              ? 'h-1.5 w-6 rounded-full bg-primary transition-all duration-300'
+              : 'h-1.5 w-2 rounded-full bg-on-surface/40 hover:bg-on-surface/80 transition-all duration-300';
+          });
+        }
+      }
+
+      function stopSlideTimer() {
+        if (slideTimer) {
+          clearTimeout(slideTimer);
+          slideTimer = null;
+        }
+      }
+
+      function startSlideTimer() {
+        stopSlideTimer();
+        if (reducedMotion || activeSlides.length < 2 || slideHovered) return;
+        var current = activeSlides[activeSlideIndex];
+        var delay = (current && current.durationMs) ? current.durationMs : 4200;
+        slideTimer = setTimeout(function () {
+          renderSlide(activeSlideIndex + 1, true);
+          startSlideTimer();
+        }, delay);
+      }
+
+      if (slidePrev) {
+        slidePrev.addEventListener('click', function () {
+          renderSlide(activeSlideIndex - 1, true);
+          startSlideTimer();
+        });
+      }
+      if (slideNext) {
+        slideNext.addEventListener('click', function () {
+          renderSlide(activeSlideIndex + 1, true);
+          startSlideTimer();
+        });
+      }
+      if (detailMediaWrap) {
+        detailMediaWrap.addEventListener('mouseenter', function () {
+          slideHovered = true;
+          stopSlideTimer();
+        });
+        detailMediaWrap.addEventListener('mouseleave', function () {
+          slideHovered = false;
+          startSlideTimer();
+        });
+      }
+
+      function buildPosterCard(proj, isCarousel) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = (isCarousel ? 'shrink-0 w-80 snap-start ' : '') +
+          'group relative rounded overflow-hidden bg-surface-container text-left transition-transform duration-surface-enter hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface';
+        btn.innerHTML =
+          '<div class="relative aspect-video w-full overflow-hidden">' +
+            '<img loading="lazy" src="' + proj.poster + '" alt="' + proj.shortTitle + ' poster" class="w-full h-full object-cover">' +
+            '<div class="poster-scrim absolute inset-0 flex flex-col justify-end p-gutter-md">' +
+              '<span class="font-mono text-mono-sm text-crimson-glow" data-design-text-token="mono-sm">' + proj.category + '</span>' +
+              '<h3 class="font-body text-body-md text-on-surface" data-design-text-token="body-md">' + proj.shortTitle + '</h3>' +
+            '</div>' +
+            '<div class="opacity-0 group-hover:opacity-100 transition-opacity duration-state-change absolute top-gutter-sm right-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface/85 border border-on-surface/25 font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">MORE INFO</div>' +
+          '</div>';
+        btn.addEventListener('click', function () {
+          selectProject(proj.id);
+          showDetailView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        return btn;
+      }
+
+      function selectProject(id) {
+        selectedId = id;
+        var proj = projects.find(function (p) { return p.id === id; }) || projects[0];
+
+        var coverSlide = {
+          src: proj.poster,
+          label: 'Cover',
+          alt: proj.title + ' cinematic artwork'
+        };
+        if (proj.gallery && proj.gallery.length) {
+          activeSlides = proj.galleryFirst
+            ? proj.gallery.concat([coverSlide])
+            : [coverSlide].concat(proj.gallery);
+        } else {
+          activeSlides = [coverSlide];
+        }
+
+        if (slideDots) slideDots.innerHTML = '';
+        var hasMultiSlides = activeSlides.length > 1;
+        if (slidePrev) slidePrev.hidden = !hasMultiSlides;
+        if (slideNext) slideNext.hidden = !hasMultiSlides;
+        if (slideControls) slideControls.hidden = !hasMultiSlides;
+
+        if (hasMultiSlides && slideDots) {
+          activeSlides.forEach(function (slide, idx) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('role', 'tab');
+            dot.setAttribute('aria-label', 'Show ' + slide.label);
+            dot.addEventListener('click', function () {
+              renderSlide(idx, true);
+              startSlideTimer();
+            });
+            slideDots.appendChild(dot);
+          });
+        }
+
+        renderSlide(0, false);
+        startSlideTimer();
+
+        detailTitle.textContent = proj.title;
+        detailYear.textContent = proj.year;
+        detailCategory.textContent = proj.category;
+        detailDescription.textContent = proj.description;
+        detailTech.textContent = proj.tech;
+        detailGithubBtn.href = proj.githubHref;
+        detailGithubBtn.setAttribute('data-github-placeholder', proj.githubPlaceholder);
+        var ctaSpan = detailGithubBtn.querySelector('[data-design-text-token="label-md"]');
+        if (ctaSpan) ctaSpan.textContent = proj.ctaLabel || 'WATCH ON GITHUB';
+
+        if (detailSecondaryBtn) {
+          if (proj.secondaryHref) {
+            detailSecondaryBtn.href = proj.secondaryHref;
+            var secSpan = detailSecondaryBtn.querySelector('[data-design-text-token="label-md"]');
+            if (secSpan) secSpan.textContent = proj.secondaryLabel || 'VIEW SOURCE CODE ↗';
+            detailSecondaryBtn.hidden = false;
+          } else {
+            detailSecondaryBtn.hidden = true;
+          }
+        }
+
+        detailHighlights.innerHTML = '';
+        if (proj.highlights && proj.highlights.length) {
+          proj.highlights.forEach(function (item) {
+            var li = document.createElement('li');
+            li.className = 'flex items-start gap-gutter-xs font-body text-body-md text-on-surface/85';
+            li.innerHTML = '<span class="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span><span>' + item + '</span>';
+            detailHighlights.appendChild(li);
+          });
+          detailHighlightsWrap.hidden = false;
+        } else {
+          detailHighlightsWrap.hidden = true;
+        }
+
+        detailArtwork.classList.remove('detail-animate');
+        detailInfo.classList.remove('detail-animate');
+        void detailArtwork.offsetWidth;
+        detailArtwork.classList.add('detail-animate');
+        detailInfo.classList.add('detail-animate');
+
+        moreRow.innerHTML = '';
+        projects.filter(function (p) { return p.id !== selectedId; }).forEach(function (p) {
+          moreRow.appendChild(buildPosterCard(p, false));
+        });
+      }
+
+      function renderCarousel() {
+        carouselTrack.innerHTML = '';
+        projects.forEach(function (p) {
+          carouselTrack.appendChild(buildPosterCard(p, true));
+        });
+      }
+
+      function showDetailView() {
+        carouselView.hidden = true;
+        detailView.hidden = false;
+        viewModeLabel.textContent = 'Carousel';
+      }
+
+      function showCarouselView() {
+        detailView.hidden = true;
+        carouselView.hidden = false;
+        viewModeLabel.textContent = 'Expanded Title';
+      }
+
+      viewModeBtn.addEventListener('click', function () {
+        if (detailView.hidden) {
+          showDetailView();
+        } else {
+          showCarouselView();
+        }
+      });
+
+      document.getElementById('carousel-prev').addEventListener('click', function () {
+        carouselTrack.scrollBy({ left: -360, behavior: 'smooth' });
+      });
+      document.getElementById('carousel-next').addEventListener('click', function () {
+        carouselTrack.scrollBy({ left: 360, behavior: 'smooth' });
+      });
+
+      renderCarousel();
+      var urlProject = new URLSearchParams(window.location.search).get('project');
+      selectProject(urlProject || 'margsetu');
+    })();
+  

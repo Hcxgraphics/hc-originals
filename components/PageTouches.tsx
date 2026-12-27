@@ -25,29 +25,123 @@ export default function PageTouches() {
     const badge = document.querySelector<HTMLImageElement>('header img[src*="avatar" i], header img[alt*="avatar" i], header img[alt*="about" i]');
     if (page === "about" && badge) { badge.removeAttribute("srcset"); badge.src = "/avatars/about.jpg"; }
 
-    // featured projects: wide cards in a looping row
-    const grid = document.querySelector<HTMLElement>("#featured-projects .grid-cols-5");
-    const arrows = document.createElement("div");
-    if (grid) {
+    // featured projects: continuous circular loop that pauses on hover, arrows inline with heading
+    const section = document.getElementById("featured-projects");
+    const headRow = section?.firstElementChild as HTMLElement | null;
+    const grid = section?.querySelector<HTMLElement>(".grid-cols-5");
+    let raf = 0;
+    const cleanups: (() => void)[] = [];
+
+    if (section && headRow && grid) {
       grid.classList.add("hc-loop");
-      const move = (dir: 1 | -1) => {
-        const card = grid.firstElementChild as HTMLElement | null;
-        if (!card) return;
-        const step = card.offsetWidth + 24;
-        if (dir === 1) grid.appendChild(card);
-        else grid.prepend(grid.lastElementChild!);
-        [...grid.children].forEach((c) => (c as HTMLElement).animate(
-          [{ translate: `${dir * step}px 0` }, { translate: "0 0" }], { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" }));
+
+      // Wrap track in overflow-hidden viewport
+      const viewport = document.createElement("div");
+      viewport.className = "hc-marquee-viewport";
+      grid.before(viewport);
+      viewport.appendChild(grid);
+
+      // Clone original cards once for a seamless circular loop
+      const originals = [...grid.children] as HTMLElement[];
+      const clones = originals.map((c) => {
+        const clone = c.cloneNode(true) as HTMLElement;
+        clone.setAttribute("aria-hidden", "true");
+        clone.tabIndex = -1;
+        grid.appendChild(clone);
+        return clone;
+      });
+
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let offset = 0;
+      let target: number | null = null;
+      let paused = false;
+      let last = performance.now();
+      const speed = 42; // px/s
+
+      const halfWidth = () => {
+        const first = grid.children[0] as HTMLElement | undefined;
+        const gap = 20;
+        if (!first || originals.length === 0) return 0;
+        return originals.length * (first.offsetWidth + gap);
       };
+
+      const wrap = (val: number, half: number) => {
+        if (half <= 0) return 0;
+        return ((val % half) + half) % half;
+      };
+
+      const stepBy = (dir: 1 | -1) => {
+        const first = grid.children[0] as HTMLElement | undefined;
+        const half = halfWidth();
+        if (!first || half <= 0) return;
+        const delta = first.offsetWidth + 20;
+        target = (target ?? offset) + dir * delta;
+      };
+
+      const arrows = document.createElement("div");
       arrows.className = "hc-arrows";
-      ([[-1, "‹", "Previous project"], [1, "›", "Next project"]] as const).forEach(([dir, text, label]) => {
-        const b = Object.assign(document.createElement("button"), { type: "button", textContent: text, onclick: () => move(dir) });
-        b.setAttribute("aria-label", label);
+      ([[-1, "‹", "Previous project"], [1, "›", "Next project"]] as const).forEach(([dir, text, aria]) => {
+        const b = Object.assign(document.createElement("button"), {
+          type: "button",
+          textContent: text,
+          onclick: () => stepBy(dir),
+        });
+        b.setAttribute("aria-label", aria);
         arrows.appendChild(b);
       });
-      grid.before(arrows);
+      headRow.appendChild(arrows);
+
+      const onEnter = () => { paused = true; };
+      const onLeave = () => { paused = false; };
+      viewport.addEventListener("mouseenter", onEnter);
+      viewport.addEventListener("mouseleave", onLeave);
+      viewport.addEventListener("focusin", onEnter);
+      viewport.addEventListener("focusout", onLeave);
+
+      const loop = (now: number) => {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const half = halfWidth();
+        if (half > 0) {
+          if (target !== null) {
+            const diff = target - offset;
+            if (Math.abs(diff) < 0.8) {
+              offset = target;
+              target = null;
+            } else {
+              offset += diff * (1 - Math.exp(-dt * 10));
+            }
+          } else if (!paused && !calm) {
+            offset += speed * dt;
+          }
+          const display = wrap(offset, half);
+          grid.style.transform = `translate3d(${-display}px, 0, 0)`;
+        }
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
+
+      cleanups.push(() => {
+        cancelAnimationFrame(raf);
+        viewport.removeEventListener("mouseenter", onEnter);
+        viewport.removeEventListener("mouseleave", onLeave);
+        viewport.removeEventListener("focusin", onEnter);
+        viewport.removeEventListener("focusout", onLeave);
+        arrows.remove();
+        clones.forEach((c) => c.remove());
+        grid.style.transform = "";
+        grid.classList.remove("hc-loop");
+        if (viewport.parentElement) {
+          viewport.before(grid);
+          viewport.remove();
+        }
+      });
     }
-    return () => { sheet?.removeEventListener("click", open); arrows.remove(); };
+
+    return () => {
+      sheet?.removeEventListener("click", open);
+      cleanups.forEach((fn) => fn());
+    };
   }, [page]);
 
   return null;

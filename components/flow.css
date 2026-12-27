@@ -46,7 +46,8 @@ html:has(.hc-picker),.hc-picker{height:100svh;overflow:hidden}
 .hc-spot{translate:0 -10px;scale:1.03;box-shadow:0 0 0 2px #e50914,0 20px 44px #e5091455!important;transition:translate .4s,scale .4s,box-shadow .4s;z-index:5}
 .hc-spot .prod-hover-panel{opacity:1!important}
 .hc-spot img{filter:brightness(1.15)}
-#featured-projects>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+#featured-projects>div:first-child{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+#featured-projects h2,#top-skills h2{font-size:clamp(1.75rem,2.8vw,2.5rem)!important;line-height:1.1!important}
 .hc-marquee-viewport{width:100%;overflow:hidden;padding:10px 0 6px}
 #featured-projects .hc-loop{display:flex!important;flex-wrap:nowrap;gap:20px;width:max-content;overflow:visible;padding:0;margin:0;will-change:transform}
 #featured-projects .hc-loop>a{flex:0 0 clamp(250px,24vw,320px);width:clamp(250px,24vw,320px);aspect-ratio:16/10!important;height:auto!important;position:relative;opacity:1!important}

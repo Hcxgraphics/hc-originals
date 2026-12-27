@@ -11,7 +11,7 @@ export const experience: ExperienceEntry[] = [
     "detail3": "Explored security vulnerabilities across 15+ AI/ML attack scenarios, including prompt injection, adversarial attacks, model extraction, jailbreaks and data poisoning. Developed proof-of-concept attack and defence pipelines with 78% accuracy using Python, FastAPI, PyTorch and Jupyter, evaluating mitigation strategies, inference robustness and deployment security across multiple AI systems and LLM architectures.",
     "detail4": "15+ Attack Scenarios",
     "detail5": "78% Accuracy",
-    "image": "/developer/images/image_6.png"
+    "image": "/images/experience/image_6.webp"
   },
   {
     "number": "02",
@@ -23,7 +23,7 @@ export const experience: ExperienceEntry[] = [
     "detail4": "5 Technology Domains",
     "detail5": "3,000+ XP",
     "detail6": "Top 10 Ranking",
-    "image": "/developer/images/image_7.png"
+    "image": "/images/achievements/image_7.webp"
   },
   {
     "number": "03",
@@ -34,6 +34,6 @@ export const experience: ExperienceEntry[] = [
     "detail3": "Analysed 50+ UAV radar micro-Doppler signatures using MATLAB signal processing and turbulence-aware radar modelling. Developed CNN and YOLOv8-based localisation workflows with 80% accuracy using spectrogram and time-frequency analysis for real-time drone motion analysis.",
     "detail4": "50+ UAV Signatures",
     "detail5": "80% Accuracy",
-    "image": "/developer/images/image_8.png"
+    "image": "/images/experience/image_8.webp"
   }
 ];

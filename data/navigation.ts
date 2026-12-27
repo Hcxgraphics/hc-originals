@@ -2,7 +2,7 @@ export type Navigation = { logo: string; avatar: string; links: { href: string; 
 
 export const navigation: Record<"developer" | "designer" | "product-manager", Navigation> = {
   "developer": {
-    "logo": "/assets/86c3fcd5f1.png",
+    "logo": "/images/campus-adda/hc-originals.webp",
     "avatar": "/avatars/developer.jpg",
     "links": [
       {
@@ -32,7 +32,7 @@ export const navigation: Record<"developer" | "designer" | "product-manager", Na
     ]
   },
   "designer": {
-    "logo": "/assets/86c3fcd5f1.png",
+    "logo": "/images/campus-adda/hc-originals.webp",
     "avatar": "/avatars/designer.jpg",
     "links": [
       {
@@ -58,7 +58,7 @@ export const navigation: Record<"developer" | "designer" | "product-manager", Na
     ]
   },
   "product-manager": {
-    "logo": "/assets/86c3fcd5f1.png",
+    "logo": "/images/campus-adda/hc-originals.webp",
     "avatar": "/avatars/product-manager.jpg",
     "links": [
       {
@@ -68,10 +68,6 @@ export const navigation: Record<"developer" | "designer" | "product-manager", Na
       {
         "href": "#products",
         "label": "Products"
-      },
-      {
-        "href": "#case-studies",
-        "label": "Case Studies"
       },
       {
         "href": "#toolkit",

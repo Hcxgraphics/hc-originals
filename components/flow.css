@@ -33,3 +33,16 @@ html:has(.hc-picker),.hc-picker{height:100svh;overflow:hidden}
 #featured-projects .grid-cols-5>a :has(>img){position:absolute!important;inset:0;height:100%!important;aspect-ratio:auto!important}
 #featured-projects .grid-cols-5>a:last-child:nth-child(odd){aspect-ratio:16/9}
 }
+#view-mode-btn,#carousel-view{display:none!important}
+.prod-hover-panel{background:rgba(0,0,0,.86)!important;z-index:6}
+.hc-picks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px;position:relative;z-index:30}
+.hc-picks a{padding:12px 20px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff33;color:#fff;font:600 14px sans-serif}
+.hc-picks a:hover{background:#e50914}
+.hc-resume{cursor:pointer}
+/* Fundora: one wide desktop monitor, the two dashboard screens underneath */
+@media (min-width:1024px){
+.grid:has(>div .fundora-monitor-viewport)>div:has(.fundora-monitor-viewport){grid-column:1/-1!important;order:-1!important;width:min(100%,1080px,calc((100svh - 190px)*16/9));justify-self:center}
+.grid:has(>div .fundora-monitor-viewport)>div:not(:has(.fundora-monitor-viewport)){grid-column:span 6!important}
+}
+.fundora-monitor-viewport{height:auto!important;aspect-ratio:16/9;min-height:0!important}
+.fundora-monitor-viewport iframe{width:100%!important;height:100%!important;min-height:0!important}

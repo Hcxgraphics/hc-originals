@@ -2,6 +2,7 @@
 import ProfileBar from "./ProfileBar";
 import Fit from "./Fit";
 import KawaiiCompanion from "./companion/KawaiiCompanion";
+import PageTouches from "./PageTouches";
 import Flow from "./Flow";
 import Enhancements from "./Enhancements";
 import { memo, useEffect, useRef } from "react";
@@ -32,6 +33,6 @@ function StitchPage({ html, children, scripts }: Props) {
       window.dispatchEvent(new Event("load"));
     })();
   }, [scripts]);
-  return (<>{children ?? <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html ?? "" }} />}<ProfileBar /><Enhancements /><Flow /><KawaiiCompanion /><Fit /></>);
+  return (<>{children ?? <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html ?? "" }} />}<ProfileBar /><Enhancements /><Flow /><PageTouches /><KawaiiCompanion /><Fit /></>);
 }
 export default memo(StitchPage);

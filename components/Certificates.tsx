@@ -91,7 +91,10 @@ export default function Certificates({ items }: { items: Certification[] }) {
         {item && (
           <div ref={pulled} className="pulled">
             <button type="button" className="close" aria-label="Close" onClick={() => dialog.current?.close()}>✕</button>
-            {item.file && !item.file.endsWith(".pdf") ? <img src={item.file} alt={`${item.title} certificate`} /> : <div className="seal">HC</div>}
+            {(() => {
+              const imgSrc = item.preview ?? (item.file && !item.file.endsWith(".pdf") ? item.file : undefined);
+              return imgSrc ? <img src={imgSrc} alt={`${item.title} certificate`} /> : <div className="seal">HC</div>;
+            })()}
             <h3>{item.title}</h3>
             <p>{item.issuer}</p>
             {item.file && <a href={item.file} target="_blank" rel="noopener noreferrer">View certificate ↗</a>}

@@ -1,4 +1,4 @@
-export type Certification = { id: string; title: string; issuer: string; file?: string };
+export type Certification = { id: string; title: string; issuer: string; file?: string; preview?: string };
 
 // Add public/certificates/<id>.jpg (or .png, .webp, .pdf) to show the certificate itself.
 export const certifications: Certification[] = [

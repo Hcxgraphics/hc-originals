@@ -6,14 +6,13 @@ import { createPortal } from "react-dom";
 import KawaiiCharacter, { moods, type Mood } from "./KawaiiCharacter";
 import KawaiiSpeechBubble from "./KawaiiSpeechBubble";
 import { chatter, greeting, reactions } from "./messages";
-import { useCompanionJourney } from "./useCompanionJourney";
 import "./companion.css";
 
-const PAGES = /^\/(profiles|developer|designer|product-manager|about)\/?$/;
+const PAGES = /^\/(profiles|developer|designer|product-manager|about|projects|cop-cultural|asr-aviation|fundora|campus-adda|dunkel-braun)\/?$/;
 
 const JUMP_MS = 1100;
 const NAV = 64;
-const SCROLL_SPEED = 160; // px per second while showing a section
+const SCROLL_SPEED = 230; // px per second while showing a section
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /** The intro overlay stays in the page, so wait until nothing inside it can still be seen. */
@@ -28,11 +27,13 @@ function introFinished() {
   });
 }
 
+const stops = () => [...document.querySelectorAll<HTMLElement>("section")]
+  .filter((s) => s.offsetHeight > 120 && !s.parentElement?.closest("section"));
+
 export default function KawaiiCompanion() {
   const path = usePathname();
   const page = path.split("/")[1];
   const enabled = PAGES.test(path);
-  const { next } = useCompanionJourney(path);
   const el = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [mood, setMood] = useState<Mood>("normal");
@@ -40,7 +41,9 @@ export default function KawaiiCompanion() {
   const [side, setSide] = useState<"left" | "right">("left");
   const perch = useRef<HTMLElement | null>(null); // the section she is sitting on
   const walk = useRef<{ start: number; x: number; y: number } | null>(null); // the jump in progress
-  const tour = useRef(0); // animation frame of the slow scroll
+  const tour = useRef(0);
+  const docked = useRef(false); // resting bottom right after the visitor scrolls away
+  const busyUntil = useRef(0); // while this is in the future, scrolling is hers // animation frame of the slow scroll
   const timers = useRef<number[]>([]);
 
   const later = useCallback((ms: number, run: () => void) => { timers.current.push(window.setTimeout(run, ms)); }, []);
@@ -60,6 +63,7 @@ export default function KawaiiCompanion() {
       wait = window.setTimeout(() => setReady(true), 1200);
     }, 250);
     perch.current = null;
+    docked.current = false;
     return () => { clearInterval(check); clearTimeout(wait); setReady(false); };
   }, [enabled, page]);
 
@@ -85,7 +89,15 @@ export default function KawaiiCompanion() {
     return () => { clearInterval(tick); pending.forEach(clearTimeout); events.forEach((e) => window.removeEventListener(e, wake)); };
   }, [ready, page, act, say, later]);
 
-  const stopTour = useCallback(() => cancelAnimationFrame(tour.current), []);
+  const over = useRef<HTMLElement | null>(null); // the card she is presenting
+  const spotlights = useRef<number[]>([]);
+  const stopTour = useCallback(() => {
+    cancelAnimationFrame(tour.current);
+    busyUntil.current = 0;
+    spotlights.current.forEach(clearTimeout);
+    over.current = null;
+    document.querySelectorAll(".hc-spot").forEach((c) => c.classList.remove("hc-spot"));
+  }, []);
 
   // scroll slowly to the bottom of a section so the visitor sees all of it
   const showSection = useCallback((section: HTMLElement) => {
@@ -96,18 +108,45 @@ export default function KawaiiCompanion() {
     const step = (now: number) => {
       y = Math.min(end, y + (SCROLL_SPEED * Math.min(50, now - before)) / 1000);
       before = now;
+      busyUntil.current = now + 300;
       window.scrollTo({ top: y, behavior: "instant" });
       if (y < end) tour.current = requestAnimationFrame(step);
     };
-    if (end > y + 4) tour.current = requestAnimationFrame(step);
+    if (end > y + 80) { tour.current = requestAnimationFrame(step); return; }
+    const all = [...section.querySelectorAll<HTMLElement>('a, article, [class*="card"]')].filter((c) => {
+      const b = c.getBoundingClientRect();
+      return b.width > 150 && b.height > 90 && b.left >= 0 && b.right <= window.innerWidth + 4 && c.checkVisibility({ opacityProperty: true });
+    });
+    const cards = all.filter((c) => !all.some((o) => o !== c && o.contains(c))).slice(0, 8);
+    spotlights.current = cards.map((card, i) => window.setTimeout(() => {
+      cards.forEach((c) => c.classList.toggle("hc-spot", c === card));
+      const from = el.current!.getBoundingClientRect();
+      over.current = card;
+      walk.current = { start: performance.now(), x: from.left, y: from.top };
+    }, i * 1700));
+    spotlights.current.push(window.setTimeout(() => { over.current = null; cards.forEach((c) => c.classList.remove("hc-spot")); }, cards.length * 1700 + 300));
   }, [stopTour]);
 
-  // the visitor's own scrolling or clicking always wins
+  // if the visitor scrolls on their own, she goes to rest at the bottom right
   useEffect(() => {
-    const interrupt = (e: Event) => { if (!el.current?.contains(e.target as Node)) stopTour(); };
-    const events = ["wheel", "touchstart", "keydown", "pointerdown"];
-    events.forEach((e) => window.addEventListener(e, interrupt, { passive: true }));
-    return () => { stopTour(); events.forEach((e) => window.removeEventListener(e, interrupt)); };
+    let last = window.scrollY;
+    const rest = () => {
+      stopTour();
+      if (docked.current || !el.current) return;
+      const from = el.current.getBoundingClientRect();
+      docked.current = true;
+      walk.current = { start: performance.now(), x: from.left, y: from.top };
+    };
+    const byHand = (e: Event) => { if (!el.current?.contains(e.target as Node)) rest(); };
+    const onScroll = () => {
+      const moved = Math.abs(window.scrollY - last) > 2;
+      last = window.scrollY;
+      if (moved && performance.now() > busyUntil.current) rest();
+    };
+    const events = ["wheel", "touchmove"];
+    events.forEach((e) => window.addEventListener(e, byHand, { passive: true }));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { stopTour(); events.forEach((e) => window.removeEventListener(e, byHand)); window.removeEventListener("scroll", onScroll); };
   }, [path, stopTour]);
 
   // she sits at the right end of a heading and jumps in an arc to the next one
@@ -116,9 +155,13 @@ export default function KawaiiCompanion() {
     let frame = 0, count = 0;
     const spot = (w: number, h: number) => {
       const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      const corner = { x: vw - w - 14, y: vh - h - (vw < 768 ? 70 : 8) };
-      if (path.startsWith("/profiles")) return corner;
-      const section = perch.current ?? document.querySelector<HTMLElement>("section[id]");
+      const corner = { x: vw - w - 14, y: vh - h - (vw < 768 ? 70 : 8) - (document.querySelector(".vr-skip-btn")?.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ? 70 : 0) };
+      if (path.startsWith("/profiles") || docked.current) return corner;
+      if (over.current) {
+        const c = over.current.getBoundingClientRect();
+        return { x: Math.min(c.right - w - 6, vw - w - 10), y: Math.max(NAV + 4, Math.min(c.top - h * 0.6, vh - h - 8)) };
+      }
+      const section = perch.current ?? stops()[0];
       const heading = section?.querySelector<HTMLElement>("h1, h2, h3");
       if (!heading) return corner;
       const range = document.createRange();
@@ -158,13 +201,19 @@ export default function KawaiiCompanion() {
     if (walk.current) return;
     stopTour();
     setText("");
-    const section = next();
+    // after the visitor wandered off she presents what is on screen now; otherwise the next one
+    const all = stops();
+    const current = all.find((x) => { const r = x.getBoundingClientRect(); return r.top <= window.innerHeight * 0.45 && r.bottom > window.innerHeight * 0.45; });
+    const at = perch.current ? all.indexOf(perch.current) : 0;
+    const section = docked.current ? current ?? all[0] : all[(at + 1) % all.length];
     if (!section) { act("twirl"); say("wheee!"); return; }
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setMood("surprised");
     later(300, () => {
       const from = el.current!.getBoundingClientRect();
       perch.current = section;
+      docked.current = false;
+      busyUntil.current = performance.now() + 1600;
       if (!calm) walk.current = { start: performance.now(), x: from.left, y: from.top };
       setMood("excited");
       window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - NAV, behavior: calm ? "auto" : "smooth" });

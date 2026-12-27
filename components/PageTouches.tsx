@@ -3,7 +3,6 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { resumes } from "@/data/contact";
 
-const CASES = [["Cop Cultural", "/cop-cultural/"], ["ASR Aviation", "/asr-aviation/"], ["Fundora", "/fundora/"], ["Campus Adda", "/campus-adda/"], ["Dunkel Braun", "/dunkel-braun/"]];
 
 /** Per-page contact avatar and résumé card, quick links to case studies, wide Fundora screen. */
 export default function PageTouches() {
@@ -23,15 +22,32 @@ export default function PageTouches() {
     sheet?.classList.add("hc-resume");
     sheet?.addEventListener("click", open);
 
-    const picks = document.createElement("nav");
-    const work = page === "designer" ? document.getElementById("selected-work") : null;
-    if (work) {
-      picks.className = "hc-picks";
-      picks.setAttribute("aria-label", "Case studies");
-      CASES.forEach(([name, href]) => picks.appendChild(Object.assign(document.createElement("a"), { href, textContent: name })));
-      work.appendChild(picks);
+    const badge = document.querySelector<HTMLImageElement>('header img[src*="avatar" i], header img[alt*="avatar" i], header img[alt*="about" i]');
+    if (page === "about" && badge) { badge.removeAttribute("srcset"); badge.src = "/avatars/about.jpg"; }
+
+    // featured projects: wide cards in a looping row
+    const grid = document.querySelector<HTMLElement>("#featured-projects .grid-cols-5");
+    const arrows = document.createElement("div");
+    if (grid) {
+      grid.classList.add("hc-loop");
+      const move = (dir: 1 | -1) => {
+        const card = grid.firstElementChild as HTMLElement | null;
+        if (!card) return;
+        const step = card.offsetWidth + 24;
+        if (dir === 1) grid.appendChild(card);
+        else grid.prepend(grid.lastElementChild!);
+        [...grid.children].forEach((c) => (c as HTMLElement).animate(
+          [{ translate: `${dir * step}px 0` }, { translate: "0 0" }], { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" }));
+      };
+      arrows.className = "hc-arrows";
+      ([[-1, "‹", "Previous project"], [1, "›", "Next project"]] as const).forEach(([dir, text, label]) => {
+        const b = Object.assign(document.createElement("button"), { type: "button", textContent: text, onclick: () => move(dir) });
+        b.setAttribute("aria-label", label);
+        arrows.appendChild(b);
+      });
+      grid.before(arrows);
     }
-    return () => { sheet?.removeEventListener("click", open); picks.remove(); };
+    return () => { sheet?.removeEventListener("click", open); arrows.remove(); };
   }, [page]);
 
   return null;

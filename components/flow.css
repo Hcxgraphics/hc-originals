@@ -46,3 +46,4 @@ html:has(.hc-picker),.hc-picker{height:100svh;overflow:hidden}
 }
 .fundora-monitor-viewport{height:auto!important;aspect-ratio:16/9;min-height:0!important}
 .fundora-monitor-viewport iframe{width:100%!important;height:100%!important;min-height:0!important}
+@media (min-width:1024px) and (max-height:900px){html:not(:has(#work-showcase)){font-size:max(12px,1.78vh)}}

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 
-export const moods = ["happy", "angry", "confused", "crying", "excited", "surprised", "pouting", "sleepy", "love", "wink", "shy", "silly"] as const;
+export const moods = ["happy", "angry", "confused", "crying", "excited", "surprised", "pouting", "sleepy", "love", "wink", "shy", "silly", "normal", "walking", "twirl"] as const;
 export type Mood = (typeof moods)[number];
 
 export default function KawaiiCharacter({ mood }: { mood: Mood }) {
